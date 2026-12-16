@@ -1,7 +1,19 @@
-import app from "../server/src/app.js";
-import { connectDB } from "../server/src/db.js"; // sesuaikan nama fungsinya
+import { createApp } from '../server/src/app.js';
+import { connectDb } from '../server/src/db.js';
+
+const app = createApp();
+let dbReady;
 
 export default async function handler(req, res) {
-  await connectDB();
+  try {
+    dbReady ??= connectDb();
+    await dbReady;
+  } catch (err) {
+    dbReady = undefined;
+    console.error(`[db] gagal terhubung: ${err.message}`);
+    res.statusCode = 500;
+    res.setHeader('Content-Type', 'application/json');
+    return res.end(JSON.stringify({ message: 'Database tidak terhubung' }));
+  }
   return app(req, res);
 }
