@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #eef5fd;
+  --color-brand-100: #d7e8fa;
+  --color-brand-500: #257de0;
+  --color-brand-600: #1f66bd;
+  --color-brand-700: #1b4f8f;
+  --color-ink: #191919;
+  --color-muted: #666666;
+  --color-good: #0aac23;
+  --color-warning: #fbb315;
+  --color-critical: #dc3c3d;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-ink antialiased;
+}
+
+@layer components {
+  .control {
+    @apply block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-ink shadow-xs outline-none
+      placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100
+      disabled:bg-slate-100 disabled:text-muted sm:py-2 sm:text-sm;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3.5 py-2.5 text-sm font-medium whitespace-nowrap
+      transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1
+      disabled:cursor-not-allowed disabled:opacity-50 sm:py-2;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-ink hover:bg-slate-100;
+  }
+
+  .btn-danger {
+    @apply bg-critical text-white hover:brightness-90;
+  }
+
+  .btn-ghost {
+    @apply text-muted hover:bg-slate-100 hover:text-ink;
+  }
+
+  .btn-sm {
+    @apply gap-1 px-2.5 py-1.5 text-xs sm:py-1.5;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-xs;
+  }
+}
